@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Python Flask Template</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <main>
+        <div class="card">
+            <h1>Hello, Python!</h1>
+            <p>Your Flask template is up and running.</p>
+            <p class="hint">Edit <code>main.py</code> to start building your app.</p>
+            <button id="ping">Ping the API</button>
+            <pre id="output"></pre>
+        </div>
+    </main>
+    <script>
+        document.getElementById("ping").addEventListener("click", async () => {
+            const res = await fetch("/api/hello");
+            const data = await res.json();
+            document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+        });
+    </script>
+</body>
+</html>
